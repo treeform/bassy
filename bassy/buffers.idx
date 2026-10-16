@@ -14,6 +14,7 @@ nim	blob	bassy/buffers.html#blob,BufferStorage,Value	proc blob(storage: BufferSt
 nim	borrowBlob	bassy/buffers.html#borrowBlob,BufferStorage,Value	proc borrowBlob(storage: BufferStorage; value: Value): BlobView		127
 nim	binding	bassy/buffers.html#binding,BufferStorage,Value	proc binding(storage: BufferStorage; value: Value): string		138
 nim	putBlob	bassy/buffers.html#putBlob,BufferStorage,Value,string,string	proc putBlob(storage: var BufferStorage; value: Value; bytes, binding: string)		144
-nim	mark	bassy/buffers.html#mark,BufferStorage,openArray[Value]	proc mark(storage: var BufferStorage; values: openArray[Value])		158
-nim	sweep	bassy/buffers.html#sweep,BufferStorage	proc sweep(storage: var BufferStorage)		165
-nim	reset	bassy/buffers.html#reset,BufferStorage	proc reset(storage: var BufferStorage)		173
+nim	anyLive	bassy/buffers.html#anyLive,BufferStorage	proc anyLive(storage: BufferStorage): bool		158
+nim	mark	bassy/buffers.html#mark,BufferStorage,openArray[Value]	proc mark(storage: var BufferStorage; values: openArray[Value])		164
+nim	sweep	bassy/buffers.html#sweep,BufferStorage	proc sweep(storage: var BufferStorage)		171
+nim	reset	bassy/buffers.html#reset,BufferStorage	proc reset(storage: var BufferStorage)		179

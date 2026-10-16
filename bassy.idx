@@ -108,54 +108,54 @@ nim	setArrayLoader	bassy.html#setArrayLoader,Runtime,string,ArrayLoader	proc set
 nim	invalidate	bassy.html#invalidate,ArrayView	proc invalidate(view: ArrayView)		4238
 nim	invalidateArrays	bassy.html#invalidateArrays,Runtime	proc invalidateArrays(runtime: Runtime)		4245
 nim	collectBuffers	bassy.html#collectBuffers,Runtime	proc collectBuffers(runtime: Runtime)		4251
-nim	nativeMemoryBytes	bassy.html#nativeMemoryBytes,Runtime	proc nativeMemoryBytes(runtime: Runtime): int64		4260
-nim	checkNativeMemory	bassy.html#checkNativeMemory,Runtime,int64	proc checkNativeMemory(runtime: Runtime; bytes: int64)		4264
-nim	reserveNativeMemory	bassy.html#reserveNativeMemory,Runtime,int64	proc reserveNativeMemory(runtime: Runtime; bytes: int64)		4268
-nim	releaseNativeMemory	bassy.html#releaseNativeMemory,Runtime,int64	proc releaseNativeMemory(runtime: Runtime; bytes: int64)		4273
-nim	putArray	bassy.html#putArray,Runtime,openArray[Value]	proc putArray(runtime: Runtime; values: openArray[Value]): Value		4279
-nim	createBlob	bassy.html#createBlob,Runtime	proc createBlob(runtime: Runtime): Value		4285
-nim	getBlob	bassy.html#getBlob,Runtime,Value	proc getBlob(runtime: Runtime; value: Value): string		4289
-nim	borrowBlob	bassy.html#borrowBlob,Runtime,Value	proc borrowBlob(runtime: Runtime; value: Value): BlobView		4293
-nim	blobBinding	bassy.html#blobBinding,Runtime,Value	proc blobBinding(runtime: Runtime; value: Value): string		4297
-nim	putBlob	bassy.html#putBlob,Runtime,Value,string,string	proc putBlob(runtime: Runtime; value: Value; bytes: string; binding = "")		4301
-nim	addBufferFunctions	bassy.html#addBufferFunctions,Host	proc addBufferFunctions(host: var Host)		4314
-nim	getString	bassy.html#getString,Runtime,Value	proc getString(runtime: Runtime; value: Value): string		4319
-nim	withString	bassy.html#withString.t,Runtime,Value,untyped,untyped	template withString(runtime: Runtime; value: Value; text, body: untyped)		4323
-nim	putString	bassy.html#putString,Runtime,string	proc putString(runtime: var Runtime; value: string): Value		4330
-nim	getStringGlobal	bassy.html#getStringGlobal,Runtime,string	proc getStringGlobal(runtime: Runtime; name: string): string		4334
-nim	getStringData	bassy.html#getStringData,Runtime,string	proc getStringData(runtime: Runtime; name: string): string		4338
-nim	getStringArray	bassy.html#getStringArray,Runtime,string,int32	proc getStringArray(runtime: Runtime; name: string; index: int32): string		4342
-nim	setGlobal	bassy.html#setGlobal,Runtime,string,string	proc setGlobal(runtime: var Runtime; name: string; value: string)		4346
-nim	setData	bassy.html#setData,Runtime,int32,string	proc setData(runtime: var Runtime; id: int32; value: string)		4353
-nim	setData	bassy.html#setData,Runtime,string,string	proc setData(runtime: var Runtime; name: string; value: string)		4360
-nim	setArray	bassy.html#setArray,Runtime,string,int32,string	proc setArray(runtime: var Runtime; name: string; index: int32; value: string)		4364
-nim	stringCount	bassy.html#stringCount,Runtime	proc stringCount(runtime: Runtime): int		4377
-nim	stringBytes	bassy.html#stringBytes,Runtime	proc stringBytes(runtime: Runtime): int		4381
-nim	chargeWork	bassy.html#chargeWork,Runtime,int64	proc chargeWork(runtime: Runtime; cost: int64)		4385
-nim	chargeOperations	bassy.html#chargeOperations,Runtime,int64	proc chargeOperations(runtime: Runtime; cost: int64)		4391
-nim	run	bassy.html#run,Runtime,PrintProc	proc run(runtime: var Runtime; print: PrintProc = nil): RunStats		5089
-nim	EmptyHandle	bassy.html#EmptyHandle	const EmptyHandle		5142
-nim	StringLimits	bassy.html#StringLimits	object StringLimits		5146
-nim	StringPool	bassy.html#StringPool	type StringPool		5155
-nim	defaultStringLimits	bassy.html#defaultStringLimits	proc defaultStringLimits(): StringLimits		5162
-nim	reset	bassy.html#reset,StringPool	proc reset(pool: StringPool)		5183
-nim	initStringPool	bassy.html#initStringPool	proc initStringPool(limits = defaultStringLimits()): StringPool		5193
-nim	bindProgram	bassy.html#bindProgram,StringPool,Program	proc bindProgram(pool: StringPool; program: Program)		5203
-nim	stringCount	bassy.html#stringCount,StringPool	proc stringCount(pool: StringPool): int		5210
-nim	bytesUsed	bassy.html#bytesUsed,StringPool	proc bytesUsed(pool: StringPool): int		5214
-nim	getString	bassy.html#getString,StringPool,int32	proc getString(pool: StringPool; handle: int32): string		5225
-nim	putString	bassy.html#putString,StringPool,openArray[char]	proc putString(pool: StringPool; text: openArray[char]): int32		5248
-nim	addStringFunctions	bassy.html#addStringFunctions,Host,StringPool	proc addStringFunctions(host: var Host; pool: StringPool)		5396
+nim	nativeMemoryBytes	bassy.html#nativeMemoryBytes,Runtime	proc nativeMemoryBytes(runtime: Runtime): int64		4264
+nim	checkNativeMemory	bassy.html#checkNativeMemory,Runtime,int64	proc checkNativeMemory(runtime: Runtime; bytes: int64)		4268
+nim	reserveNativeMemory	bassy.html#reserveNativeMemory,Runtime,int64	proc reserveNativeMemory(runtime: Runtime; bytes: int64)		4272
+nim	releaseNativeMemory	bassy.html#releaseNativeMemory,Runtime,int64	proc releaseNativeMemory(runtime: Runtime; bytes: int64)		4277
+nim	putArray	bassy.html#putArray,Runtime,openArray[Value]	proc putArray(runtime: Runtime; values: openArray[Value]): Value		4283
+nim	createBlob	bassy.html#createBlob,Runtime	proc createBlob(runtime: Runtime): Value		4289
+nim	getBlob	bassy.html#getBlob,Runtime,Value	proc getBlob(runtime: Runtime; value: Value): string		4293
+nim	borrowBlob	bassy.html#borrowBlob,Runtime,Value	proc borrowBlob(runtime: Runtime; value: Value): BlobView		4297
+nim	blobBinding	bassy.html#blobBinding,Runtime,Value	proc blobBinding(runtime: Runtime; value: Value): string		4301
+nim	putBlob	bassy.html#putBlob,Runtime,Value,string,string	proc putBlob(runtime: Runtime; value: Value; bytes: string; binding = "")		4305
+nim	addBufferFunctions	bassy.html#addBufferFunctions,Host	proc addBufferFunctions(host: var Host)		4318
+nim	getString	bassy.html#getString,Runtime,Value	proc getString(runtime: Runtime; value: Value): string		4323
+nim	withString	bassy.html#withString.t,Runtime,Value,untyped,untyped	template withString(runtime: Runtime; value: Value; text, body: untyped)		4327
+nim	putString	bassy.html#putString,Runtime,string	proc putString(runtime: var Runtime; value: string): Value		4334
+nim	getStringGlobal	bassy.html#getStringGlobal,Runtime,string	proc getStringGlobal(runtime: Runtime; name: string): string		4338
+nim	getStringData	bassy.html#getStringData,Runtime,string	proc getStringData(runtime: Runtime; name: string): string		4342
+nim	getStringArray	bassy.html#getStringArray,Runtime,string,int32	proc getStringArray(runtime: Runtime; name: string; index: int32): string		4346
+nim	setGlobal	bassy.html#setGlobal,Runtime,string,string	proc setGlobal(runtime: var Runtime; name: string; value: string)		4350
+nim	setData	bassy.html#setData,Runtime,int32,string	proc setData(runtime: var Runtime; id: int32; value: string)		4357
+nim	setData	bassy.html#setData,Runtime,string,string	proc setData(runtime: var Runtime; name: string; value: string)		4364
+nim	setArray	bassy.html#setArray,Runtime,string,int32,string	proc setArray(runtime: var Runtime; name: string; index: int32; value: string)		4368
+nim	stringCount	bassy.html#stringCount,Runtime	proc stringCount(runtime: Runtime): int		4381
+nim	stringBytes	bassy.html#stringBytes,Runtime	proc stringBytes(runtime: Runtime): int		4385
+nim	chargeWork	bassy.html#chargeWork,Runtime,int64	proc chargeWork(runtime: Runtime; cost: int64)		4389
+nim	chargeOperations	bassy.html#chargeOperations,Runtime,int64	proc chargeOperations(runtime: Runtime; cost: int64)		4395
+nim	run	bassy.html#run,Runtime,PrintProc	proc run(runtime: var Runtime; print: PrintProc = nil): RunStats		5093
+nim	EmptyHandle	bassy.html#EmptyHandle	const EmptyHandle		5146
+nim	StringLimits	bassy.html#StringLimits	object StringLimits		5150
+nim	StringPool	bassy.html#StringPool	type StringPool		5159
+nim	defaultStringLimits	bassy.html#defaultStringLimits	proc defaultStringLimits(): StringLimits		5166
+nim	reset	bassy.html#reset,StringPool	proc reset(pool: StringPool)		5187
+nim	initStringPool	bassy.html#initStringPool	proc initStringPool(limits = defaultStringLimits()): StringPool		5197
+nim	bindProgram	bassy.html#bindProgram,StringPool,Program	proc bindProgram(pool: StringPool; program: Program)		5207
+nim	stringCount	bassy.html#stringCount,StringPool	proc stringCount(pool: StringPool): int		5214
+nim	bytesUsed	bassy.html#bytesUsed,StringPool	proc bytesUsed(pool: StringPool): int		5218
+nim	getString	bassy.html#getString,StringPool,int32	proc getString(pool: StringPool; handle: int32): string		5229
+nim	putString	bassy.html#putString,StringPool,openArray[char]	proc putString(pool: StringPool; text: openArray[char]): int32		5252
+nim	addStringFunctions	bassy.html#addStringFunctions,Host,StringPool	proc addStringFunctions(host: var Host; pool: StringPool)		5400
 nimgrp	getdatavalue	bassy.html#getDataValue-procs-all	proc		935
 nimgrp	getdata	bassy.html#getData-procs-all	proc		944
 nimgrp	compile	bassy.html#compile-procs-all	proc		3469
 nimgrp	reset	bassy.html#reset-procs-all	proc		3692
-nimgrp	getstring	bassy.html#getString-procs-all	proc		4319
-nimgrp	putstring	bassy.html#putString-procs-all	proc		4330
+nimgrp	getstring	bassy.html#getString-procs-all	proc		4323
+nimgrp	putstring	bassy.html#putString-procs-all	proc		4334
 nimgrp	getstringdata	bassy.html#getStringData-procs-all	proc		958
 nimgrp	adddata	bassy.html#addData-procs-all	proc		797
 nimgrp	initruntime	bassy.html#initRuntime-procs-all	proc		3679
-nimgrp	stringcount	bassy.html#stringCount-procs-all	proc		4377
+nimgrp	stringcount	bassy.html#stringCount-procs-all	proc		4381
 nimgrp	setglobal	bassy.html#setGlobal-procs-all	proc		4033
 nimgrp	arrayview	bassy.html#arrayView-procs-all	proc		4102
 nimgrp	addquery	bassy.html#addQuery-procs-all	proc		862
