@@ -524,6 +524,22 @@ by Nim code across `reset` become invalid. Foreign runtime references and
 stale references raise `BasicError`. Use `getString` to copy text into Nim
 before reset if the host needs to retain it.
 
+To replace a running program with a new version, compile the new source,
+create a runtime for it, and call `carryState` with the old runtime before
+the first run. It copies every global and array the two programs share, by
+name, with arrays copied up to the shorter length. Names only the new
+program declares keep their initial values. DATA arrays, host-loaded arrays,
+and array or buffer references are not copied.
+
+```nim
+var next = initRuntime(compile(newSource, host), host)
+discard next.carryState(runtime)
+runtime = next
+```
+
+`globalNames` and `arrayNames` list the names a program declares, for hosts
+that inspect a runtime without knowing its names in advance.
+
 Storage is allocated up front only when the program uses native strings.
 The runtime memory budget includes both byte arenas, span tables, reset
 scratch buffers, and the literal cache. Their logical capacity is

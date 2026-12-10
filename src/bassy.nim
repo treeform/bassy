@@ -4378,6 +4378,72 @@ proc setArray*(
   discard runtime.checkedArrayIndex(id, index)
   runtime.setArray(name, index, runtime.putString(value))
 
+iterator globalNames*(program: Program): string =
+  ## Lists the program's global scalars by their source names, in the order
+  ## they were declared.
+  for name in program.globalNames:
+    yield name
+
+iterator arrayNames*(program: Program): string =
+  ## Lists the program's global arrays by their source names, in the order
+  ## they were declared. DATA arrays and host-loaded arrays are included.
+  for array in program.arrays:
+    yield array.name
+
+proc program*(runtime: Runtime): Program {.inline.} =
+  ## Returns the program a runtime executes.
+  runtime.program
+
+proc carryState*(runtime: var Runtime, old: Runtime): int =
+  ## Takes over from a runtime of another version of the program: copies
+  ## every global scalar and array the two programs share, by name, from
+  ## `old` and returns how many. Arrays are copied up to the shorter length.
+  ##
+  ## Call it on a new runtime before its first run to replace a running
+  ## program without losing what it knew. What only the new program declares
+  ## keeps its initial value. DATA arrays, host-loaded arrays, and values
+  ## that are neither numbers nor strings (array and buffer handles belong to
+  ## the runtime that made them) are left alone, as is a value the new
+  ## program's declared type cannot hold.
+  proc carried(runtime: var Runtime, old: Runtime, value: Value,
+      text: bool, kind: FieldKind, into: var Value): bool =
+    if text:
+      if value.kind != StringValue:
+        return false
+      into = runtime.putString(old.getString(value))
+      return true
+    if value.kind notin {IntegerValue, FixedValue}:
+      return false
+    try:
+      into = fieldValue(value, kind)
+      result = true
+    except BasicError:
+      result = false
+
+  for id, name in runtime.program.globalNames:
+    let source = old.program.findGlobal(name)
+    if source < 0:
+      continue
+    var value: Value
+    if runtime.carried(old, old.globals[int(source)], name.stringName,
+        runtime.program.globalKinds[id], value):
+      runtime.globals[id] = value
+      inc result
+  for id, array in runtime.program.arrays:
+    let source = old.program.findArray(array.name)
+    if source < 0 or array.initial.len > 0 or
+        runtime.arrayLoaders[id] != nil:
+      continue
+    let before = old.program.arrays[int(source)]
+    if before.initial.len > 0 or old.arrayLoaders[int(source)] != nil:
+      continue
+    for index in 0 ..< int(min(array.length, before.length)):
+      var value: Value
+      if runtime.carried(old, old.memory[int(before.base) + index],
+          array.name.stringName, array.fieldKind, value):
+        runtime.memory[int(array.base) + index] = value
+    inc result
+
 proc stringCount*(runtime: Runtime): int =
   ## Returns occupied native string slots, including the empty string.
   runtime.strings.count
