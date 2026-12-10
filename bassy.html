@@ -16,10 +16,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAA3XAAAN1wFCKJt4AAAAB3RJTUUH4QQQEwksSS9ZWwAAAk1JREFUWMPtll2ITVEUx39nn/O7Y5qR8f05wtCUUr6ZIS++8pEnkZInPImneaCQ5METNdOkeFBKUhMPRIkHKfEuUZSUlGlKPN2TrgfncpvmnntnmlEyq1Z7t89/rf9a6+y99oZxGZf/XeIq61EdtgKXgdXA0xrYAvBjOIF1AI9zvjcC74BSpndrJPkBWDScTF8Aa4E3wDlgHbASaANmVqlcCnwHvgDvgVfAJ+AikAAvgfVZwLnSVZHZaOuKoQi3ZOMi4NkYkpe1p4J7A8BpYAD49hfIy/oqG0+hLomiKP2L5L+1ubn5115S+3OAn4EnwBlgMzCjyt6ZAnQCJ4A7wOs88iRJHvw50HoujuPBoCKwHWiosy8MdfZnAdcHk8dxXFJ3VQbQlCTJvRBCGdRbD4M6uc5glpY3eAihpN5S5w12diSEcCCEcKUO4ljdr15T76ur1FDDLIQQ3qv71EdDOe3Kxj3leRXyk+pxdWnFWod6Wt2bY3de3aSuUHcPBVimHs7mK9WrmeOF6lR1o9qnzskh2ar2qm1qizpfXaPeVGdlmGN5pb09qMxz1Xb1kLqgzn1RyH7JUXW52lr5e/Kqi9qpto7V1atuUzfnARrV7jEib1T76gG2qxdGmXyiekkt1GswPTtek0aBfJp6YySGBfWg2tPQ0FAYgf1stUfdmdcjarbYJEniKIq6gY/Aw+zWHAC+p2labGpqiorFYgGYCEzN7oQdQClN07O1/EfDyGgC0ALMBdYAi4FyK+4H3gLPsxfR1zRNi+NP7nH5J+QntnXe5B5mpfQAAAAASUVORK5CYII=">
 
 <!-- CSS -->
-<link rel="stylesheet" type="text/css" href="nimdoc.out.css?v=2.2.12">
+<link rel="stylesheet" type="text/css" href="nimdoc.out.css?v=2.4.2">
 
 <!-- JS -->
-<script type="text/javascript" src="dochack.js?v=2.2.12"></script>
+<script type="text/javascript" src="dochack.js?v=2.4.2"></script>
 </head>
 <body>
   <div class="document" id="documentId">
@@ -31,28 +31,34 @@
       <div class="row">
   <div class="three columns">
     <div class="theme-select-wrapper">
-      <label for="theme-select">Theme:&nbsp;</label>
-      <select id="theme-select" onchange="setTheme(this.value)">
-        <option value="auto">🌗 Match OS</option>
-        <option value="dark">🌑 Dark</option>
-        <option value="light">🌕 Light</option>
-      </select>
-    </div>
+  <label for="theme-select">Theme:&nbsp;</label>
+  <select id="theme-select" onchange="setTheme(this.value)">
+    <option value="auto">🌗 Match OS</option>
+    <option value="dark">🌑 Dark</option>
+    <option value="light">🌕 Light</option>
+  </select>
+</div>
+
     <div id="global-links">
-      <ul class="simple">
-        <li><a id="indexLink" href="theindex.html">Index</a></li>
-      </ul>
-    </div>
-    <div id="searchInputDiv">
-      Search: <input type="search" id="searchInput" oninput="search()"/>
-    </div>
-    <div>
-      Group by:
-      <select onchange="groupBy(this.value)">
-        <option value="section">Section</option>
-        <option value="type">Type</option>
-      </select>
-    </div>
+  
+  <ul class="simple">
+  <li><a id="indexLink" href="theindex.html">Index</a></li>
+</ul>
+
+</div>
+
+      <div id="searchInputDiv">
+  Search: <input type="search" id="searchInput" oninput="search()"/>
+</div>
+
+    <div class="search-groupby">
+  Group by:
+  <select onchange="groupBy(this.value)">
+    <option value="section">Section</option>
+    <option value="type">Type</option>
+  </select>
+</div>
+
     <ul class="simple simple-toc" id="toc-list">
   <li>
   <a class="reference reference-toplevel" href="#6" id="56">Imports</a>
@@ -233,6 +239,10 @@
   <li><a class="reference" href="#bytesUsed%2CStringPool" title="bytesUsed(pool: StringPool): int">bytesUsed(pool: StringPool): int</a></li>
 
 </ul>
+<ul class="simple nested-toc-section">carryState
+  <li><a class="reference" href="#carryState%2CRuntime%2CRuntime" title="carryState(runtime: var Runtime; old: Runtime): int">carryState(runtime: var Runtime; old: Runtime): int</a></li>
+
+</ul>
 <ul class="simple nested-toc-section">chargeOperations
   <li><a class="reference" href="#chargeOperations%2CRuntime%2Cint64" title="chargeOperations(runtime: Runtime; cost: int64)">chargeOperations(runtime: Runtime; cost: int64)</a></li>
 
@@ -411,6 +421,10 @@
   <li><a class="reference" href="#overlaps%2CArrayView%2CArrayView" title="overlaps(left, right: ArrayView): bool">overlaps(left, right: ArrayView): bool</a></li>
 
 </ul>
+<ul class="simple nested-toc-section">program
+  <li><a class="reference" href="#program%2CRuntime" title="program(runtime: Runtime): Program">program(runtime: Runtime): Program</a></li>
+
+</ul>
 <ul class="simple nested-toc-section">putArray
   <li><a class="reference" href="#putArray%2CRuntime%2CopenArray%5BValue%5D" title="putArray(runtime: Runtime; values: openArray[Value]): Value">putArray(runtime: Runtime; values: openArray[Value]): Value</a></li>
 
@@ -503,6 +517,22 @@
 </ul>
 <ul class="simple nested-toc-section">workUsed
   <li><a class="reference" href="#workUsed%2CRuntime" title="workUsed(runtime: Runtime): int64">workUsed(runtime: Runtime): int64</a></li>
+
+</ul>
+
+    </ul>
+  </details>
+</li>
+<li>
+  <details open>
+    <summary><a class="reference reference-toplevel" href="#15" id="65">Iterators</a></summary>
+    <ul class="simple simple-toc-section">
+      <ul class="simple nested-toc-section">arrayNames
+  <li><a class="reference" href="#arrayNames.i%2CProgram" title="arrayNames(program: Program): string">arrayNames(program: Program): string</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">globalNames
+  <li><a class="reference" href="#globalNames.i%2CProgram" title="globalNames(program: Program): string">globalNames(program: Program): string</a></li>
 
 </ul>
 
@@ -730,8 +760,8 @@
   <dd>
     
     
-    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5150" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5150" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5216" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5216" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -740,8 +770,8 @@
   <dd>
     
     
-    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5159" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5159" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5225" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5225" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -966,8 +996,8 @@
   <dd>
     
     
-    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5146" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5146" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5212" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5212" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -1147,8 +1177,8 @@
   <dd>
     
     Registers the bounded string toolkit onto a host. Work costs are computed from the pool limits, so the compile-time schema host and each player's live host must be built with identical limits or <tt class="docutils literal"><span class="pre"><span class="Identifier">initRuntime</span></span></tt> rejects the binding.
-    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5400" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5400" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5466" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5466" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -1227,8 +1257,8 @@
   <dd>
     
     Attaches the compiled program whose interned literals strNew copies. Bind after <tt class="docutils literal"><span class="pre"><span class="Identifier">compile</span></span></tt> and before the first run; binding resets the pool.
-    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5207" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5207" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5273" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5273" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -1282,8 +1312,24 @@
   <dd>
     
     Returns the arena bytes used since the last reset.
-    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5218" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5218" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5284" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5284" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+
+  </dd>
+</div>
+
+</div>
+<div id="carryState-procs-all">
+  <div id="carryState,Runtime,Runtime">
+  <dt><pre><span class="Keyword">proc</span> <a href="#carryState%2CRuntime%2CRuntime"><span class="Identifier">carryState</span></a><span class="Other">(</span><span class="Identifier">runtime</span><span class="Other">:</span> <span class="Keyword">var</span> <a href="#Runtime"><span class="Identifier">Runtime</span></a><span class="Other">;</span> <span class="Identifier">old</span><span class="Other">:</span> <a href="#Runtime"><span class="Identifier">Runtime</span></a><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">int</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">BasicError</span><span class="Other">]</span><span class="Other">,</span>
+    <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    <p>Takes over from a runtime of another version of the program: copies every global scalar and array the two programs share, by name, from <tt class="docutils literal"><span class="pre"><span class="Identifier">old</span></span></tt> and returns how many. Arrays are copied up to the shorter length.</p>
+<p>Call it on a new runtime before its first run to replace a running program without losing what it knew. What only the new program declares keeps its initial value. DATA arrays, host-loaded arrays, and values that are neither numbers nor strings (array and buffer handles belong to the runtime that made them) are left alone, as is a value the new program's declared type cannot hold.</p>
+
+    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L4397" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L4397" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -1296,8 +1342,8 @@
   <dd>
     
     Reserves native operations against both budgets before execution.
-    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L4395" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L4395" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L4461" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L4461" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -1310,8 +1356,8 @@
   <dd>
     
     Charges dynamic native work before performing a bounded operation.
-    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L4389" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L4389" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L4455" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L4455" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -1419,8 +1465,8 @@
   <dd>
     
     Returns conservative defaults suitable for untrusted scripts.
-    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5166" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5166" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5232" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5232" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -1580,8 +1626,8 @@
   <dd>
     
     Reads one pooled string for host-side use, such as outgoing mail.
-    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5229" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5229" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5295" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5295" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -1779,8 +1825,8 @@
   <dd>
     
     Preallocates a bounded pool; handle 0 is always the empty string.
-    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5197" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5197" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5263" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5263" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -1950,6 +1996,20 @@
 </div>
 
 </div>
+<div id="program-procs-all">
+  <div id="program,Runtime">
+  <dt><pre><span class="Keyword">proc</span> <a href="#program%2CRuntime"><span class="Identifier">program</span></a><span class="Other">(</span><span class="Identifier">runtime</span><span class="Other">:</span> <a href="#Runtime"><span class="Identifier">Runtime</span></a><span class="Other">)</span><span class="Other">:</span> <a href="#Program"><span class="Identifier">Program</span></a> {.<span class="Identifier">inline</span><span class="Other">,</span> <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span>
+    <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Returns the program a runtime executes.
+    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L4393" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L4393" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+
+  </dd>
+</div>
+
+</div>
 <div id="putArray-procs-all">
   <div id="putArray,Runtime,openArray[Value]">
   <dt><pre><span class="Keyword">proc</span> <a href="#putArray%2CRuntime%2CopenArray%5BValue%5D"><span class="Identifier">putArray</span></a><span class="Other">(</span><span class="Identifier">runtime</span><span class="Other">:</span> <a href="#Runtime"><span class="Identifier">Runtime</span></a><span class="Other">;</span> <span class="Identifier">values</span><span class="Other">:</span> <span class="Identifier">openArray</span><span class="Other">[</span><a href="bassy/numbers.html#Value"><span class="Identifier">Value</span></a><span class="Other">]</span><span class="Other">)</span><span class="Other">:</span> <a href="bassy/numbers.html#Value"><span class="Identifier">Value</span></a> {.
@@ -1985,8 +2045,8 @@
   <dd>
     
     Copies host text, such as incoming mail or an LLM reply, into the pool, truncating to the single-string length cap. Handle and byte exhaustion still fail, so hosts should inject bounded batches.
-    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5252" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5252" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5318" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5318" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -2065,8 +2125,8 @@
   <dd>
     
     Discards every handle and interned literal while keeping capacity. Call this alongside <tt class="docutils literal"><span class="pre"><span class="Identifier">restart</span></span></tt> so each decision starts with an empty pool and stale handles from earlier decisions fail deterministically.
-    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5187" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5187" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5253" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5253" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -2129,8 +2189,8 @@
   <dd>
     
     Executes verified bytecode with bounded work, memory, calls, and output.
-    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5093" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5093" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5159" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5159" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -2275,8 +2335,8 @@
   <dd>
     
     Returns native string bytes occupied since the last reset.
-    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L4385" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L4385" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L4451" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L4451" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -2288,8 +2348,8 @@
   <dd>
     
     Returns the live handle count, including the shared empty string.
-    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5214" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5214" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L5280" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L5280" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -2298,8 +2358,8 @@
   <dd>
     
     Returns occupied native string slots, including the empty string.
-    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L4381" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
-<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L4381" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L4447" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L4447" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
 
   </dd>
 </div>
@@ -2350,6 +2410,40 @@
 
   </dl>
 </div>
+<div class="section" id="15">
+  <h1><a class="toc-backref" href="#15">Iterators</a></h1>
+  <dl class="item">
+    <div id="arrayNames-iterators-all">
+  <div id="arrayNames.i,Program">
+  <dt><pre><span class="Keyword">iterator</span> <a href="#arrayNames.i%2CProgram"><span class="Identifier">arrayNames</span></a><span class="Other">(</span><span class="Identifier">program</span><span class="Other">:</span> <a href="#Program"><span class="Identifier">Program</span></a><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">string</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span>
+    <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Lists the program's global arrays by their source names, in the order they were declared. DATA arrays and host-loaded arrays are included.
+    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L4387" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L4387" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+
+  </dd>
+</div>
+
+</div>
+<div id="globalNames-iterators-all">
+  <div id="globalNames.i,Program">
+  <dt><pre><span class="Keyword">iterator</span> <a href="#globalNames.i%2CProgram"><span class="Identifier">globalNames</span></a><span class="Other">(</span><span class="Identifier">program</span><span class="Other">:</span> <a href="#Program"><span class="Identifier">Program</span></a><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">string</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span>
+    <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Lists the program's global scalars by their source names, in the order they were declared.
+    <a href="https://github.com/treeform/bassy/tree/master/src/bassy.nim#L4381" class="link-seesrc" target="_blank">Source</a>&nbsp;&nbsp;
+<a href="https://github.com/treeform/bassy/edit/devel/src/bassy.nim#L4381" class="link-seesrc" target="_blank" >Edit</a>&nbsp;&nbsp;
+
+  </dd>
+</div>
+
+</div>
+
+  </dl>
+</div>
 <div class="section" id="18">
   <h1><a class="toc-backref" href="#18">Templates</a></h1>
   <dl class="item">
@@ -2372,7 +2466,7 @@
 <div class="section" id="19">
   <h1><a class="toc-backref" href="#19">Exports</a></h1>
   <dl class="item">
-    <a href="bassy/bytecode.html#Instruction"><span class="Identifier">Instruction</span></a>, <a href="bassy/bytecode.html#Op"><span class="Identifier">Op</span></a>, <a href="bassy/jit.html#NativeStatus"><span class="Identifier">NativeStatus</span></a>, <a href="bassy/jit.html#Machine"><span class="Identifier">Machine</span></a>, <a href="bassy/jit.html#Hoisting"><span class="Identifier">Hoisting</span></a>, <a href="bassy/machine.html#jitSupported"><span class="Identifier">jitSupported</span></a>, <a href="bassy/jit.html#NativeContext"><span class="Identifier">NativeContext</span></a>, <a href="bassy/jit.html#invoke,Machine,NativeContext"><span class="Identifier">invoke</span></a>, <a href="bassy/jit.html#FrameStride"><span class="Identifier">FrameStride</span></a>, <a href="bassy/jit.html#CallLimits"><span class="Identifier">CallLimits</span></a>, <a href="bassy/jit.html#NativeAmd64"><span class="Identifier">NativeAmd64</span></a>, <a href="bassy/jit.html#FrameRoutine"><span class="Identifier">FrameRoutine</span></a>, <a href="bassy/jit.html#ModelsFixed"><span class="Identifier">ModelsFixed</span></a>, <a href="bassy/jit.html#ArrayExtent"><span class="Identifier">ArrayExtent</span></a>, <a href="bassy/jit.html#FrameTag"><span class="Identifier">FrameTag</span></a>, <a href="bassy/jit.html#NativeCall"><span class="Identifier">NativeCall</span></a>, <a href="bassy/jit.html#RoutineExtent"><span class="Identifier">RoutineExtent</span></a>, <a href="bassy/jit.html#NativeArm64"><span class="Identifier">NativeArm64</span></a>, <a href="bassy/jit.html#Pool"><span class="Identifier">Pool</span></a>, <a href="bassy/jit.html#FrameBase"><span class="Identifier">FrameBase</span></a>, <a href="bassy/jit.html#FrameReturn"><span class="Identifier">FrameReturn</span></a>, <a href="bassy/machine.html#leaveCompiledCode"><span class="Identifier">leaveCompiledCode</span></a>, <a href="bassy/machine.html#enterCompiledCode"><span class="Identifier">enterCompiledCode</span></a>, <a href="bassy/jit.html#tableAddress,Machine"><span class="Identifier">tableAddress</span></a>, <a href="bassy/machine.html#runningCompiledCode"><span class="Identifier">runningCompiledCode</span></a>, <a href="bassy/jit.html#layoutMatches"><span class="Identifier">layoutMatches</span></a>, <a href="bassy/jit.html#compileProgram,seq[Instruction],seq[RoutineExtent],seq[ArrayExtent],seq[int32],int,int,int,CallLimits,seq[bool]"><span class="Identifier">compileProgram</span></a>, <a href="bassy/numbers.html#<,Value,Value"><span class="Identifier">&lt;</span></a>, <a href="bassy/numbers.html#asBool,Value"><span class="Identifier">asBool</span></a>, <a href="bassy/numbers.html#imp,Value,Value"><span class="Identifier">imp</span></a>, <a href="bassy/numbers.html#BasicError"><span class="Identifier">BasicError</span></a>, <a href="bassy/numbers.html#toValue.c,bool"><span class="Identifier">toValue</span></a>, <a href="bassy/numbers.html#stringHandle,Value"><span class="Identifier">stringHandle</span></a>, <a href="bassy/numbers.html#ValueKind"><span class="Identifier">ValueKind</span></a>, <a href="bassy/numbers.html#xor,Value,Value"><span class="Identifier">xor</span></a>, <a href="bassy/numbers.html#-,Value,Value"><span class="Identifier">-</span></a>, <a href="bassy/numbers.html#bufferValue,ValueKind,uint32,int32"><span class="Identifier">bufferValue</span></a>, <a href="bassy/numbers.html#div,Value,Value"><span class="Identifier">div</span></a>, <a href="bassy/numbers.html#$,Value"><span class="Identifier">$</span></a>, <a href="bassy/numbers.html#asInt,Value"><span class="Identifier">asInt</span></a>, <a href="bassy/numbers.html#toValue.c,int32"><span class="Identifier">toValue</span></a>, <a href="bassy/numbers.html#stringOwner,Value"><span class="Identifier">stringOwner</span></a>, <a href="bassy/numbers.html#not,Value"><span class="Identifier">not</span></a>, <a href="bassy/numbers.html#eqv,Value,Value"><span class="Identifier">eqv</span></a>, <a href="bassy/numbers.html#bufferSlot,Value"><span class="Identifier">bufferSlot</span></a>, <a href="bassy/numbers.html#<=,Value,Value"><span class="Identifier">&lt;=</span></a>, <a href="bassy/numbers.html#-,Value"><span class="Identifier">-</span></a>, <a href="bassy/numbers.html#kind,Value"><span class="Identifier">kind</span></a>, <a href="bassy/numbers.html#Value"><span class="Identifier">Value</span></a>, <a href="bassy/numbers.html#==,Value,Value"><span class="Identifier">==</span></a>, <a href="bassy/numbers.html#/,Value,Value"><span class="Identifier">/</span></a>, <a href="bassy/numbers.html#bufferOwner,Value"><span class="Identifier">bufferOwner</span></a>, <a href="bassy/numbers.html#toValue.c,Fixed"><span class="Identifier">toValue</span></a>, <a href="bassy/numbers.html#toValue.c,int"><span class="Identifier">toValue</span></a>, <a href="bassy/numbers.html#and,Value,Value"><span class="Identifier">and</span></a>, <a href="bassy/numbers.html#or,Value,Value"><span class="Identifier">or</span></a>, <a href="bassy/numbers.html#stringValue,uint32,int32"><span class="Identifier">stringValue</span></a>, <a href="bassy/numbers.html#mod,Value,Value"><span class="Identifier">mod</span></a>, <a href="bassy/numbers.html#+,Value,Value"><span class="Identifier">+</span></a>, <a href="bassy/numbers.html#asFixed,Value"><span class="Identifier">asFixed</span></a>, <a href="bassy/numbers.html#*,Value,Value"><span class="Identifier">*</span></a>, <a href="bassy/buffers.html#BlobView"><span class="Identifier">BlobView</span></a>
+    <a href="bassy/bytecode.html#Instruction"><span class="Identifier">Instruction</span></a>, <a href="bassy/bytecode.html#Op"><span class="Identifier">Op</span></a>, <a href="bassy/jit.html#ArrayExtent"><span class="Identifier">ArrayExtent</span></a>, <a href="bassy/jit.html#CallLimits"><span class="Identifier">CallLimits</span></a>, <a href="bassy/jit.html#FrameBase"><span class="Identifier">FrameBase</span></a>, <a href="bassy/jit.html#FrameReturn"><span class="Identifier">FrameReturn</span></a>, <a href="bassy/jit.html#FrameRoutine"><span class="Identifier">FrameRoutine</span></a>, <a href="bassy/jit.html#FrameStride"><span class="Identifier">FrameStride</span></a>, <a href="bassy/jit.html#FrameTag"><span class="Identifier">FrameTag</span></a>, <a href="bassy/jit.html#Hoisting"><span class="Identifier">Hoisting</span></a>, <a href="bassy/jit.html#Machine"><span class="Identifier">Machine</span></a>, <a href="bassy/jit.html#ModelsFixed"><span class="Identifier">ModelsFixed</span></a>, <a href="bassy/jit.html#NativeAmd64"><span class="Identifier">NativeAmd64</span></a>, <a href="bassy/jit.html#NativeArm64"><span class="Identifier">NativeArm64</span></a>, <a href="bassy/jit.html#NativeCall"><span class="Identifier">NativeCall</span></a>, <a href="bassy/jit.html#NativeContext"><span class="Identifier">NativeContext</span></a>, <a href="bassy/jit.html#NativeStatus"><span class="Identifier">NativeStatus</span></a>, <a href="bassy/jit.html#Pool"><span class="Identifier">Pool</span></a>, <a href="bassy/jit.html#RoutineExtent"><span class="Identifier">RoutineExtent</span></a>, <a href="bassy/jit.html#compileProgram,seq[Instruction],seq[RoutineExtent],seq[ArrayExtent],seq[int32],int,int,int,CallLimits,seq[bool]"><span class="Identifier">compileProgram</span></a>, <a href="bassy/machine.html#enterCompiledCode"><span class="Identifier">enterCompiledCode</span></a>, <a href="bassy/jit.html#invoke,Machine,NativeContext"><span class="Identifier">invoke</span></a>, <a href="bassy/machine.html#jitSupported"><span class="Identifier">jitSupported</span></a>, <a href="bassy/jit.html#layoutMatches"><span class="Identifier">layoutMatches</span></a>, <a href="bassy/machine.html#leaveCompiledCode"><span class="Identifier">leaveCompiledCode</span></a>, <a href="bassy/machine.html#runningCompiledCode"><span class="Identifier">runningCompiledCode</span></a>, <a href="bassy/jit.html#tableAddress,Machine"><span class="Identifier">tableAddress</span></a>, <a href="bassy/numbers.html#$,Value"><span class="Identifier">$</span></a>, <a href="bassy/numbers.html#*,Value,Value"><span class="Identifier">*</span></a>, <a href="bassy/numbers.html#+,Value,Value"><span class="Identifier">+</span></a>, <a href="bassy/numbers.html#-,Value,Value"><span class="Identifier">-</span></a>, <a href="bassy/numbers.html#-,Value"><span class="Identifier">-</span></a>, <a href="bassy/numbers.html#/,Value,Value"><span class="Identifier">/</span></a>, <a href="bassy/numbers.html#<,Value,Value"><span class="Identifier">&lt;</span></a>, <a href="bassy/numbers.html#<=,Value,Value"><span class="Identifier">&lt;=</span></a>, <a href="bassy/numbers.html#==,Value,Value"><span class="Identifier">==</span></a>, <a href="bassy/numbers.html#BasicError"><span class="Identifier">BasicError</span></a>, <a href="bassy/numbers.html#Value"><span class="Identifier">Value</span></a>, <a href="bassy/numbers.html#ValueKind"><span class="Identifier">ValueKind</span></a>, <a href="bassy/numbers.html#and,Value,Value"><span class="Identifier">and</span></a>, <a href="bassy/numbers.html#asBool,Value"><span class="Identifier">asBool</span></a>, <a href="bassy/numbers.html#asFixed,Value"><span class="Identifier">asFixed</span></a>, <a href="bassy/numbers.html#asInt,Value"><span class="Identifier">asInt</span></a>, <a href="bassy/numbers.html#bufferOwner,Value"><span class="Identifier">bufferOwner</span></a>, <a href="bassy/numbers.html#bufferSlot,Value"><span class="Identifier">bufferSlot</span></a>, <a href="bassy/numbers.html#bufferValue,ValueKind,uint32,int32"><span class="Identifier">bufferValue</span></a>, <a href="bassy/numbers.html#div,Value,Value"><span class="Identifier">div</span></a>, <a href="bassy/numbers.html#eqv,Value,Value"><span class="Identifier">eqv</span></a>, <a href="bassy/numbers.html#imp,Value,Value"><span class="Identifier">imp</span></a>, <a href="bassy/numbers.html#kind,Value"><span class="Identifier">kind</span></a>, <a href="bassy/numbers.html#mod,Value,Value"><span class="Identifier">mod</span></a>, <a href="bassy/numbers.html#not,Value"><span class="Identifier">not</span></a>, <a href="bassy/numbers.html#or,Value,Value"><span class="Identifier">or</span></a>, <a href="bassy/numbers.html#stringHandle,Value"><span class="Identifier">stringHandle</span></a>, <a href="bassy/numbers.html#stringOwner,Value"><span class="Identifier">stringOwner</span></a>, <a href="bassy/numbers.html#stringValue,uint32,int32"><span class="Identifier">stringValue</span></a>, <a href="bassy/numbers.html#toValue.c,int32"><span class="Identifier">toValue</span></a>, <a href="bassy/numbers.html#toValue.c,bool"><span class="Identifier">toValue</span></a>, <a href="bassy/numbers.html#toValue.c,int"><span class="Identifier">toValue</span></a>, <a href="bassy/numbers.html#toValue.c,Fixed"><span class="Identifier">toValue</span></a>, <a href="bassy/numbers.html#xor,Value,Value"><span class="Identifier">xor</span></a>, <a href="bassy/buffers.html#BlobView"><span class="Identifier">BlobView</span></a>
   </dl>
 </div>
 
@@ -2382,7 +2476,7 @@
       <div class="twelve-columns footer">
         <span class="nim-sprite"></span>
         <br>
-        <small style="color: var(--hint);">Made with Nim. Generated: 2026-10-16 21:16:21 UTC</small>
+        <small style="color: var(--hint);">Made with Nim. Generated: 2026-12-10 00:20:14 UTC</small>
       </div>
     </div>
   </div>

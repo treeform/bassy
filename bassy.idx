@@ -129,23 +129,27 @@ nim	setGlobal	bassy.html#setGlobal,Runtime,string,string	proc setGlobal(runtime:
 nim	setData	bassy.html#setData,Runtime,int32,string	proc setData(runtime: var Runtime; id: int32; value: string)		4357
 nim	setData	bassy.html#setData,Runtime,string,string	proc setData(runtime: var Runtime; name: string; value: string)		4364
 nim	setArray	bassy.html#setArray,Runtime,string,int32,string	proc setArray(runtime: var Runtime; name: string; index: int32; value: string)		4368
-nim	stringCount	bassy.html#stringCount,Runtime	proc stringCount(runtime: Runtime): int		4381
-nim	stringBytes	bassy.html#stringBytes,Runtime	proc stringBytes(runtime: Runtime): int		4385
-nim	chargeWork	bassy.html#chargeWork,Runtime,int64	proc chargeWork(runtime: Runtime; cost: int64)		4389
-nim	chargeOperations	bassy.html#chargeOperations,Runtime,int64	proc chargeOperations(runtime: Runtime; cost: int64)		4395
-nim	run	bassy.html#run,Runtime,PrintProc	proc run(runtime: var Runtime; print: PrintProc = nil): RunStats		5093
-nim	EmptyHandle	bassy.html#EmptyHandle	const EmptyHandle		5146
-nim	StringLimits	bassy.html#StringLimits	object StringLimits		5150
-nim	StringPool	bassy.html#StringPool	type StringPool		5159
-nim	defaultStringLimits	bassy.html#defaultStringLimits	proc defaultStringLimits(): StringLimits		5166
-nim	reset	bassy.html#reset,StringPool	proc reset(pool: StringPool)		5187
-nim	initStringPool	bassy.html#initStringPool	proc initStringPool(limits = defaultStringLimits()): StringPool		5197
-nim	bindProgram	bassy.html#bindProgram,StringPool,Program	proc bindProgram(pool: StringPool; program: Program)		5207
-nim	stringCount	bassy.html#stringCount,StringPool	proc stringCount(pool: StringPool): int		5214
-nim	bytesUsed	bassy.html#bytesUsed,StringPool	proc bytesUsed(pool: StringPool): int		5218
-nim	getString	bassy.html#getString,StringPool,int32	proc getString(pool: StringPool; handle: int32): string		5229
-nim	putString	bassy.html#putString,StringPool,openArray[char]	proc putString(pool: StringPool; text: openArray[char]): int32		5252
-nim	addStringFunctions	bassy.html#addStringFunctions,Host,StringPool	proc addStringFunctions(host: var Host; pool: StringPool)		5400
+nim	globalNames	bassy.html#globalNames.i,Program	iterator globalNames(program: Program): string		4381
+nim	arrayNames	bassy.html#arrayNames.i,Program	iterator arrayNames(program: Program): string		4387
+nim	program	bassy.html#program,Runtime	proc program(runtime: Runtime): Program		4393
+nim	carryState	bassy.html#carryState,Runtime,Runtime	proc carryState(runtime: var Runtime; old: Runtime): int		4397
+nim	stringCount	bassy.html#stringCount,Runtime	proc stringCount(runtime: Runtime): int		4447
+nim	stringBytes	bassy.html#stringBytes,Runtime	proc stringBytes(runtime: Runtime): int		4451
+nim	chargeWork	bassy.html#chargeWork,Runtime,int64	proc chargeWork(runtime: Runtime; cost: int64)		4455
+nim	chargeOperations	bassy.html#chargeOperations,Runtime,int64	proc chargeOperations(runtime: Runtime; cost: int64)		4461
+nim	run	bassy.html#run,Runtime,PrintProc	proc run(runtime: var Runtime; print: PrintProc = nil): RunStats		5159
+nim	EmptyHandle	bassy.html#EmptyHandle	const EmptyHandle		5212
+nim	StringLimits	bassy.html#StringLimits	object StringLimits		5216
+nim	StringPool	bassy.html#StringPool	type StringPool		5225
+nim	defaultStringLimits	bassy.html#defaultStringLimits	proc defaultStringLimits(): StringLimits		5232
+nim	reset	bassy.html#reset,StringPool	proc reset(pool: StringPool)		5253
+nim	initStringPool	bassy.html#initStringPool	proc initStringPool(limits = defaultStringLimits()): StringPool		5263
+nim	bindProgram	bassy.html#bindProgram,StringPool,Program	proc bindProgram(pool: StringPool; program: Program)		5273
+nim	stringCount	bassy.html#stringCount,StringPool	proc stringCount(pool: StringPool): int		5280
+nim	bytesUsed	bassy.html#bytesUsed,StringPool	proc bytesUsed(pool: StringPool): int		5284
+nim	getString	bassy.html#getString,StringPool,int32	proc getString(pool: StringPool; handle: int32): string		5295
+nim	putString	bassy.html#putString,StringPool,openArray[char]	proc putString(pool: StringPool; text: openArray[char]): int32		5318
+nim	addStringFunctions	bassy.html#addStringFunctions,Host,StringPool	proc addStringFunctions(host: var Host; pool: StringPool)		5466
 nimgrp	getdatavalue	bassy.html#getDataValue-procs-all	proc		935
 nimgrp	getdata	bassy.html#getData-procs-all	proc		944
 nimgrp	compile	bassy.html#compile-procs-all	proc		3469
@@ -155,7 +159,7 @@ nimgrp	putstring	bassy.html#putString-procs-all	proc		4334
 nimgrp	getstringdata	bassy.html#getStringData-procs-all	proc		958
 nimgrp	adddata	bassy.html#addData-procs-all	proc		797
 nimgrp	initruntime	bassy.html#initRuntime-procs-all	proc		3679
-nimgrp	stringcount	bassy.html#stringCount-procs-all	proc		4381
+nimgrp	stringcount	bassy.html#stringCount-procs-all	proc		4447
 nimgrp	setglobal	bassy.html#setGlobal-procs-all	proc		4033
 nimgrp	arrayview	bassy.html#arrayView-procs-all	proc		4102
 nimgrp	addquery	bassy.html#addQuery-procs-all	proc		862
